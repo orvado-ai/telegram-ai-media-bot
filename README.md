@@ -110,36 +110,23 @@ uv run media-bot
 
 ---
 
-## Architecture
+<details>
+<summary><strong>Architecture &amp; Engineering Guarantees</strong> (click to expand)</summary>
 
 ```mermaid
-flowchart TB
-  TG["Telegram Users"] -->|Long Polling| BOT["aiogram 3 Bot (Python 3.12+)"]
-  BOT --> MW["Middleware: Whitelist / Ban / RateLimit / i18n"]
-  MW --> H["Handlers: Common, Media Quotes, Stars Billing, Admin"]
-
-  H --> PR["PricingService<br/>(cached /v1/pricing + staleness guard)"]
-  H --> LED["LedgerService<br/>(BEGIN IMMEDIATE, double-delta micro-USD)"]
-  H --> PAY["PaymentProvider Protocol<br/>(StarsPaymentProvider in v1.0)"]
-
-  LED --> DB[("SQLite WAL<br/>busy_timeout=5000 · FK=ON")]
-  PAY --> DB
-
-  WK["Background JobWorker<br/>(Video Submit/Poll + 600s Image Worker)"] --> DB
-  WK --> ORV["MediaProvider Protocol<br/>(OrvadoProvider default)"]
-  WK --> RELAY["MediaRelay<br/>(EXIF strip, /v1/uploads, 50MB streaming)"]
-  RELAY --> Q["TelegramSendQueue<br/>(1 msg/s/chat + 429 RetryAfter)"]
-  Q --> TG
-  ORV --> API["Orvado Gateway<br/>https://orvado.dev/v1"]
+flowchart LR
+  TG["Telegram"] <--> BOT["aiogram 3 Bot (i18n, RateLimit, Stars)"]
+  BOT <--> CORE["SQLite WAL + Ledger (JobWorker)"]
+  CORE <--> ORV["Orvado Gateway (/v1/uploads, /v1/async/videos, /v1/images)"]
 ```
 
-### Engineering Guarantees Verified by Automated Tests
+- **Double-click & race immunity:** Every confirm button embeds a `quote_id` backed by `UNIQUE(quote_id)` and an atomic `UPDATE users SET reserved_micro_usd = ...` inside `BEGIN IMMEDIATE`.
+- **Double-delta ledger invariant:** Every balance mutation writes both `balance_delta` and `reserved_delta` to `ledger_entries` (`SUM(balance_delta) == users.balance_micro_usd` and `SUM(reserved_delta) == users.reserved_micro_usd`).
+- **Strict status & refund semantics:** Maps `queued`, `running`, `completed`, `failed`, `cancelled`, `submission_unknown`, and `reconciliation_required`. HTTP `5xx`, timeouts, and unknown statuses never release a reserve early.
+- **2-phase Stars refunds:** `/admin refund <charge_id>` holds balance before calling `refundStarPayment`, respects `REFUND_SPENT_POLICY` (`reject` by default), and rolls back on Telegram API error.
+- **Pluggable Protocols:** `MediaProvider` and `PaymentProvider` let you add other model providers or payment adapters without touching the ledger or worker.
 
-1. **Double-click & race immunity:** Every confirm button embeds a `quote_id` backed by `UNIQUE(quote_id)` and an atomic `UPDATE users SET reserved_micro_usd = reserved_micro_usd + :price WHERE (balance_micro_usd - reserved_micro_usd) >= :price` inside `BEGIN IMMEDIATE`.
-2. **Double-delta ledger invariant:** Every balance mutation writes both `balance_delta` and `reserved_delta` to `ledger_entries` so `SUM(balance_delta) == users.balance_micro_usd` and `SUM(reserved_delta) == users.reserved_micro_usd` at all times.
-3. **Strict Orvado status & refund semantics:** Maps `queued`, `running`, `completed`, `failed`, `cancelled`, `submission_unknown`, and `reconciliation_required`. HTTP `5xx`, timeouts, and unknown statuses **never** prematurely release a user's reserve; reserves release only on pre-submission 4xx validation rejection or confirmed `billing_status == "refunded"`.
-4. **2-phase Stars refunds:** `/admin refund <charge_id>` locks the user's balance *before* calling `refundStarPayment`, obeys `REFUND_SPENT_POLICY` (`reject` by default, `allow_negative` when explicitly overridden), and rolls back the hold if Telegram returns an error.
-5. **Pluggable interfaces:** Clean `MediaProvider` and `PaymentProvider` Python Protocols let you add alternative model providers or external v1.1 payment adapters without touching the core ledger or worker.
+</details>
 
 ---
 

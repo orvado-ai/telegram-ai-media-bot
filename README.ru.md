@@ -107,30 +107,24 @@ uv run media-bot
 
 ---
 
-## Архитектура
+<details>
+<summary><strong>Архитектура и инженерные гарантии</strong> (нажмите, чтобы раскрыть)</summary>
 
 ```mermaid
-flowchart TB
-  TG["Пользователи Telegram"] -->|Long Polling| BOT["aiogram 3 Бот (Python 3.12+)"]
-  BOT --> MW["Middleware: Whitelist / Ban / RateLimit / i18n"]
-  MW --> H["Хендлеры: Common, Quote Cards, Stars Billing, Admin"]
-
-  H --> PR["PricingService<br/>(кэш /v1/pricing + контроль свежести)"]
-  H --> LED["LedgerService<br/>(BEGIN IMMEDIATE, double-delta micro-USD)"]
-  H --> PAY["PaymentProvider Protocol<br/>(Telegram Stars в v1.0)"]
-
-  LED --> DB[("SQLite WAL<br/>busy_timeout=5000 · FK=ON")]
-  PAY --> DB
-
-  WK["Фоновый JobWorker<br/>(Видео Submit/Poll + 600s Image Worker)"] --> DB
-  WK --> ORV["MediaProvider Protocol<br/>(OrvadoProvider по умолчанию)"]
-  WK --> RELAY["MediaRelay<br/>(удаление EXIF, /v1/uploads, стрим до 50 МБ)"]
-  RELAY --> Q["TelegramSendQueue<br/>(1 msg/s на чат + 429 RetryAfter)"]
-  Q --> TG
-  ORV --> API["Шлюз Orvado<br/>https://orvado.dev/v1"]
+flowchart LR
+  TG["Telegram"] <--> BOT["aiogram 3 Бот (i18n, RateLimit, Stars)"]
+  BOT <--> CORE["SQLite WAL + Ledger (JobWorker)"]
+  CORE <--> ORV["Шлюз Orvado (/v1/uploads, /v1/async/videos, /v1/images)"]
 ```
 
-### Команды бота
+- **Защита от двойных кликов и гонок:** `quote_id` (`UNIQUE`) + атомарный резерв внутри `BEGIN IMMEDIATE`.
+- **Инвариант журнала:** каждая операция пишет `balance_delta` и `reserved_delta` в `ledger_entries`.
+- **Строгие статусы и возвраты:** `5xx`, таймауты и `submission_unknown` не освобождают резерв раньше времени; 2-фазный возврат Telegram Stars через `/admin refund`.
+- **Расширяемость:** интерфейсы `MediaProvider` и `PaymentProvider` без правок ядра и леджера.
+
+</details>
+
+## Команды бота
 
 - `/start` — главное меню и быстрый выбор режима
 - `/help` — инструкция и список моделей
