@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="44" viewBox="0 0 186 44" fill="none">
+  <rect width="186" height="44" rx="12" fill="#131926"/>
+  <rect x="0.75" y="0.75" width="184.5" height="42.5" rx="11.25" stroke="#334155" stroke-width="1.5"/>
+  <text x="93" y="27" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Inter,sans-serif" font-size="14.5" font-weight="600" letter-spacing="0.2">Live USD Pricing</text>
+</svg>

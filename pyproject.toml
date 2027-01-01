@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-ai-media-bot"
+version = "1.0.0"
+description = "Production-ready open-source Telegram bot for AI video and image generation (Kling 4.0, Seedance 2.6, GPT Image 2.6, Nano Banana 3) powered by Orvado."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Orvado Team", email = "hello@orvado.dev" },
+]
+keywords = [
+    "telegram-bot",
+    "aiogram",
+    "ai-video",
+    "ai-image-generator",
+    "kling",
+    "seedance",
+    "gpt-image",
+    "nano-banana",
+    "telegram-stars",
+    "orvado",
+]
+dependencies = [
+    "aiogram>=3.15.0,<4.0.0",
+    "aiosqlite>=0.20.0,<1.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "httpx>=0.27.2,<1.0.0",
+    "pillow>=11.0.0,<12.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.0.36,<3.0.0",
+    "structlog>=24.4.0,<26.0.0",
+]
+
+[project.optional-dependencies]
+s3 = [
+    "boto3>=1.35.0,<2.0.0",
+]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "respx>=0.21.1,<1.0.0",
+    "ruff>=0.7.0,<1.0.0",
+]
+
+[project.scripts]
+media-bot = "media_bot.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/media_bot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
