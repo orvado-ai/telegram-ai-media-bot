@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="./assets/logo.png" alt="telegram-ai-media-bot logo" width="120" />
+  <img src="./assets/logo.png" alt="telegram-ai-media-bot logo" width="112" />
   <h1>telegram-ai-media-bot</h1>
-  <p><strong>Production-ready open-source Telegram-бот для генерации AI-видео и изображений</strong></p>
+  <p><strong>Open-source Telegram-бот для генерации AI-видео и фото — для себя или под монетизацию через Telegram Stars.</strong></p>
   <p>
-    <code>Kling 4.0</code> · <code>Seedance 2.6 Flash</code> · <code>GPT Image 2.6</code> · <code>Nano Banana 3</code> · <code>Telegram Stars (XTR)</code>
+    <code>Kling 4.0</code> · <code>Seedance 2.6 Flash</code> · <code>GPT Image 2.6</code> · <code>Nano Banana 3</code> · <code>Telegram Stars</code>
   </p>
 
   <p>
@@ -13,7 +13,7 @@
   <p>
     <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+" />
     <img src="https://img.shields.io/badge/aiogram-3.x-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="aiogram 3" />
-    <img src="https://img.shields.io/badge/SQLite-WAL%20%2B%20BEGIN%20IMMEDIATE-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite WAL" />
+    <img src="https://img.shields.io/badge/docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Ready" />
     <img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT License" />
   </p>
 
@@ -21,7 +21,7 @@
     <a href="https://orvado.dev/go/tg-media-bot">
       <img src="./assets/btn-get-key.svg" alt="Получить API-ключ Orvado" height="40" />
     </a>
-    <a href="#быстрый-старт-за-3-команды">
+    <a href="#быстрый-старт-за-2-минуты">
       <img src="./assets/btn-quickstart.svg" alt="Быстрый старт" height="40" />
     </a>
     <a href="https://orvado.dev/go/tg-media-bot-pricing">
@@ -38,65 +38,67 @@
 
 <div align="center">
   <img src="./assets/demo.gif" alt="Оживление фото через Kling 4.0 и оплата Telegram Stars" width="760" />
+  <p><em>Отправьте промпт или любое фото, чтобы оживить или отредактировать его — с показом цены до запуска.</em></p>
 </div>
 
-Отправьте текстовый промпт для генерации видео или фото, либо пришлите фотографию, чтобы **оживить её (Image-to-Video)** или **отредактировать** — с точным отображением цены до списания.
+---
+
+## Что внутри
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Один контейнер, один ключ</strong><br/>
+      Видео- и фото-модели в одном Docker-контейнере на одном <a href="https://orvado.dev/go/tg-media-bot">API-ключе Orvado</a> — без Redis, внешней БД и настройки вебхуков.
+    </td>
+    <td width="50%">
+      <strong>Личный или коммерческий режим</strong><br/>
+      Запуск для себя по списку ID за 2 минуты, либо готовая монетизация через <strong>Telegram Stars</strong> с вашей наценкой и панелью <code>/admin</code>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Готов к реальному трафику</strong><br/>
+      Защита от двойных кликов и двойных списаний, устойчивый опрос видео-задач после рестартов, обработка лимитов Telegram и ссылки на тяжёлые файлы.
+    </td>
+    <td width="50%">
+      <strong>Безопасность и RU / EN</strong><br/>
+      Вырезает EXIF из фото и никогда не передаёт токен бота во внешние API. Автоопределение русского и английского + переключение в 1 клик.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Зачем этот шаблон
+## Поддерживаемые модели
 
-Большинство любительских Telegram-ботов ломаются на реальном трафике: двойные клики создают дубли задач и списывают деньги дважды, референс-ссылки Telegram утекают `BOT_TOKEN` во внешние API, а `429 RetryAfter` или рестарт контейнера теряют готовое видео.
+Цены подтягиваются из Orvado автоматически в реальном времени и умножаются на вашу наценку — ничего не зашито в код и не устаревает.
 
-**`telegram-ai-media-bot` v1.0** спроектирован для реальной эксплуатации в **одном Docker-контейнере** на **одном API-ключе**:
+| Модель | Тип | Режимы | Лучше всего для |
+|---|---|---|---|
+| **`kling-4.0`** | Видео | Text-to-Video · Image-to-Video (`720p` / `1080p`) | Кинематографичное движение, реклама, оживление фото |
+| **`seedance-2.6-flash`** | Видео | Text-to-Video · Image-to-Video (`720p` / `1080p`) | Быстрые итерации, ролики для соцсетей, поток |
+| **`gpt-image-2.6-sunburst`** | Фото | Генерация · Редактирование фото | Детализация, текст на картинках, правки |
+| **`nano-banana-3`** | Фото | Генерация · Редактирование (`1K` / `2K`) | Фотореализм, быстрые правки, разные стили |
 
-- **Личный режим (`BOT_MODE=personal`, по умолчанию):** доступ по списку `ALLOWED_USER_IDS`, запуск за 2 минуты без настройки платёжек.
-- **Коммерческий режим (`BOT_MODE=commercial`):** нативная оплата **Telegram Stars (`XTR`)** по реальной ставке выплаты **$0.013 за Star** (округление вверх + предупреждение на старте при марже `<10%`), атомарный микро-USD журнал проводок и панель `/admin` с выручкой, себестоимостью, маржой и возвратами.
-- **Ноль утечек `BOT_TOKEN`:** фото для Image-to-Video очищаются от EXIF и загружаются через `POST /v1/uploads` Orvado (подписанная ссылка на 24 часа). Ссылки `api.telegram.org/file/bot<TOKEN>` **никогда** не отправляются наружу, блокируются в клиенте и вырезаются из всех логов.
-- **Надёжность при сбоях и рестартах:** неизменяемый `request_json` сохраняется в БД до отправки в Orvado — повторы уходят с тем же `Idempotency-Key` и побайтово идентичным телом. Доставка медиа (`delivery_status` + `telegram_file_id`) отделена от списания баланса.
-- **Два языка (RU / EN):** автоопределение по `language_code` Telegram + переключение в `/settings`.
-
----
-
-## 4 флагманские модели v1.0 и живой прайс
-
-Цены автоматически загружаются из [`GET https://orvado.dev/v1/pricing`](https://orvado.dev/v1/pricing) и умножаются на `MARKUP_BPS` (по умолчанию `15000` = `1.5x`). В коммерческом режиме, если кэш прайса устарел больше чем на `PRICING_MAX_AGE_SECONDS` (6 часов), запуски автоматически приостанавливаются с алертом админу — бот никогда не торгует в минус по старым ценам.
-
-| Модель (`ID в Orvado`) | Тип | Возможности в v1.0 | Базовая цена Orvado | Пример цены клиента (1.5x) |
-|---|---|---|---:|---:|
-| **`kling-4.0`** | Видео | T2V + I2V · `5с` / `10с` · `720p` / `1080p` | `$0.107/с` (720p) · `$0.150/с` (1080p) | 5с 720p: `$0.803` (`62 ⭐`) |
-| **`seedance-2.6-flash`** | Видео | T2V + I2V · `5с` / `10с` · `720p` / `1080p` | `$0.079/с` (720p) · `$0.157/с` (1080p) | 5с 720p: `$0.593` (`46 ⭐`) |
-| **`gpt-image-2.6-sunburst`** | Фото | T2I + Правка · 1K (`1024x1024`, `1024x1536`, `1536x1024`) | `$0.020 / фото` | `$0.030` (`3 ⭐`) |
-| **`nano-banana-3`** | Фото | T2I + Правка · 1K (`1024x1024`), 2K (`1536x1536`) | `$0.025` (1K) · `$0.030` (2K) | 1K: `$0.038` (`3 ⭐`) |
-
-> **Лимиты Telegram в v1.0:** длительность видео ограничена `10с` ради стабильной отправки до 50 МБ. Файлы тяжелее 50 МБ (или при ответе `413`) автоматически отправляются кнопкой скачивания с **предупреждением о сроке жизни ссылки 24 часа**. Изображения всегда запрашиваются с `n=1`, таймаутом 600с в фоновом воркере и без автоповтора при обрыве связи, чтобы исключить двойное списание.
+Актуальный прайс в реальном времени: **[orvado.dev/pricing](https://orvado.dev/go/tg-media-bot-pricing)**.
 
 ---
 
-## Важно про экономику Telegram Stars
-
-- Telegram выплачивает разработчику **$0.013 за 1 Star**, вывод доступен с задержкой до **21 дня**, а API Orvado списывается сразу — заложите оборотный запас на балансе Orvado.
-- Оставляйте `STARS_USD_RATE=0.013` (не ставьте `$0.020`, иначе наценка `1.5x` уйдёт в ноль или минус).
-- **Не включайте Topics в личных чатах бота:** Telegram удерживает за них дополнительные 15% с покупок за Stars.
-- Создайте для бота отдельный API-ключ Orvado с лимитом расходов.
-
----
-
-## Быстрый старт за 3 команды
-
-### Вариант A: Docker Compose (рекомендуется)
+## Быстрый старт за 2 минуты
 
 ```bash
 git clone https://github.com/orvado-ai/telegram-ai-media-bot.git
 cd telegram-ai-media-bot
 cp .env.example .env
-# Заполните BOT_TOKEN, ORVADO_API_KEY и ALLOWED_USER_IDS / ADMIN_USER_IDS в .env
+# Заполните BOT_TOKEN, ORVADO_API_KEY и ALLOWED_USER_IDS в .env
 docker compose up -d --build
 ```
 
-Получить API-ключ Orvado: **[orvado.dev/go/tg-media-bot](https://orvado.dev/go/tg-media-bot)**.
+Получить API-ключ: **[orvado.dev/go/tg-media-bot](https://orvado.dev/go/tg-media-bot)**.
 
-### Вариант B: Локально на Python 3.12+ через `uv`
+<details>
+<summary>Локальный запуск без Docker (Python 3.12+ и <code>uv</code>)</summary>
 
 ```bash
 uv sync --extra dev
@@ -105,10 +107,25 @@ uv run alembic upgrade head
 uv run media-bot
 ```
 
+</details>
+
 ---
 
+## Два режима из коробки
+
+| | Личный (`BOT_MODE=personal`) | Коммерческий (`BOT_MODE=commercial`) |
+|---|---|---|
+| **Доступ** | Только ID из `ALLOWED_USER_IDS` | Открытый (встроенные `/terms`, `/privacy`, `/report`) |
+| **Оплата** | Выключена (расход с вашего ключа Orvado) | Нативные пополнения **Telegram Stars** через `/balance` |
+| **Цены и маржа** | Живой прайс Orvado | Живой прайс + ваша наценка `MARKUP_BPS` (автопауза при устаревании) |
+| **Админка** | Статистика, бан / разбан | Выручка, себестоимость, маржа, корректировки, возвраты Stars |
+
+---
+
+## Под капотом
+
 <details>
-<summary><strong>Архитектура и инженерные гарантии</strong> (нажмите, чтобы раскрыть)</summary>
+<summary><strong>Архитектура, надёжность и экономика Telegram Stars</strong> (нажмите, чтобы раскрыть)</summary>
 
 ```mermaid
 flowchart LR
@@ -117,44 +134,44 @@ flowchart LR
   CORE <--> ORV["Шлюз Orvado (/v1/uploads, /v1/async/videos, /v1/images)"]
 ```
 
-- **Защита от двойных кликов и гонок:** `quote_id` (`UNIQUE`) + атомарный резерв внутри `BEGIN IMMEDIATE`.
-- **Инвариант журнала:** каждая операция пишет `balance_delta` и `reserved_delta` в `ledger_entries`.
-- **Строгие статусы и возвраты:** `5xx`, таймауты и `submission_unknown` не освобождают резерв раньше времени; 2-фазный возврат Telegram Stars через `/admin refund`.
-- **Расширяемость:** интерфейсы `MediaProvider` и `PaymentProvider` без правок ядра и леджера.
+- **Защита от двойных кликов и гонок:** `quote_id` (`UNIQUE`) + атомарный резерв баланса в SQLite `BEGIN IMMEDIATE` (WAL, `busy_timeout=5000`, `foreign_keys=ON`).
+- **Журнал проводок с двойной дельтой:** каждая операция пишет `balance_delta` и `reserved_delta` в `ledger_entries`.
+- **Надёжные повторы и доставка:** неизменяемый `request_json` + `Idempotency-Key` исключают дубли задач после рестарта; статус доставки отделён от списания, обрабатывает `429 RetryAfter` и отдаёт кнопку скачивания (24ч) для файлов `>50 МБ`.
+- **Ноль утечек `BOT_TOKEN`:** фото для I2V очищаются от EXIF и загружаются через `POST /v1/uploads` Orvado; ссылки `api.telegram.org/file/bot<TOKEN>` блокируются на уровне клиента и вырезаются из логов.
+- **Экономика Telegram Stars:** выплата Telegram составляет **$0.013 за 1 Star** с задержкой вывода до **21 дня**, а API списывается сразу. Оставляйте `STARS_USD_RATE=0.013`, ставьте лимит на API-ключ Orvado и **не включайте Topics** в личных чатах бота (Telegram берёт доп. комиссию 15% в тредах).
+- **Расширяемость:** чистые интерфейсы `MediaProvider` и `PaymentProvider` без правок ядра и леджера.
 
 </details>
 
-## Команды бота
+<details>
+<summary><strong>Команды бота и тесты</strong> (нажмите, чтобы раскрыть)</summary>
 
-- `/start` — главное меню и быстрый выбор режима
-- `/help` — инструкция и список моделей
-- `/balance` — баланс, резерв и пополнение через Telegram Stars
-- `/settings` — переключение языка (`RU`/`EN`) и моделей по умолчанию
-- `/paysupport` — поддержка по платежам Stars и возвратам
-- `/terms` — правила использования и политика безопасности контента
-- `/privacy` — хранение данных и удаление EXIF
-- `/report <текст>` — отправка жалобы оператору
-- `/admin` — статистика выручки/маржи, `ban`, `unban`, `adjust`, `refund`, `reconcile_stars`, `ledger_check`
-
----
-
-## Запуск тестов
+| Команда | Описание |
+|---|---|
+| `/start` | Главное меню и выбор режима |
+| `/help` | Инструкция и список моделей |
+| `/balance` | Баланс, резерв и пакеты Telegram Stars |
+| `/settings` | Язык (`RU` / `EN`) и модели по умолчанию |
+| `/paysupport` | Поддержка по оплатам Stars и возвратам |
+| `/terms` · `/privacy` | Правила использования, удаление EXIF и хранение данных |
+| `/report <текст>` | Отправка жалобы оператору |
+| `/admin` | Панель оператора (`ban`, `unban`, `adjust`, `refund`, `reconcile_stars`, `ledger_check`) |
 
 ```bash
 uv sync --extra dev
 uv run pytest -v
 ```
 
+</details>
+
 ---
 
-## Поддержка и атрибуция
+## Поддержка и лицензия
 
 <p>
-  <img src="./assets/orvado-logo.svg" alt="Orvado" height="22" />
+  <a href="https://orvado.dev/go/tg-media-bot">
+    <img src="./assets/orvado-logo.svg" alt="Orvado" height="22" />
+  </a>
 </p>
 
-Проект поддерживается командой **[Orvado](https://orvado.dev/go/tg-media-bot)**. Orvado подключён как zero-config провайдер по умолчанию (`OrvadoProvider`), а другие провайдеры легко подключаются через интерфейс `MediaProvider` (PR от сообщества приветствуются). Бот отправляет честный заголовок `User-Agent: telegram-ai-media-bot/1.0.0` без скрытой телеметрии.
-
-## Лицензия
-
-MIT — см. [LICENSE](LICENSE).
+Проект поддерживается командой **[Orvado](https://orvado.dev/go/tg-media-bot)**. Orvado подключён как zero-config провайдер по умолчанию; PR сообщества для новых `MediaProvider` приветствуются. Лицензия **MIT** ([LICENSE](LICENSE)).
