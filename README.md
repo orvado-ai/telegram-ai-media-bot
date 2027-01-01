@@ -18,13 +18,13 @@
   </p>
 
   <p>
-    <a href="https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot">
+    <a href="https://orvado.dev/go/tg-media-bot">
       <img src="./assets/btn-get-key.svg" alt="Get Orvado API Key" height="40" />
     </a>
     <a href="#quickstart-3-commands">
       <img src="./assets/btn-quickstart.svg" alt="Quickstart" height="40" />
     </a>
-    <a href="https://orvado.dev/v1/pricing">
+    <a href="https://orvado.dev/go/tg-media-bot-pricing">
       <img src="./assets/btn-pricing.svg" alt="Live Pricing" height="40" />
     </a>
   </p>
@@ -97,7 +97,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Get your Orvado API key at **[orvado.dev/dashboard](https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot)**.
+Get your Orvado API key at **[orvado.dev/go/tg-media-bot](https://orvado.dev/go/tg-media-bot)**.
 
 ### Option B: Local Python 3.12+ with `uv`
 
@@ -161,7 +161,7 @@ uv run pytest -v
   <img src="./assets/orvado-logo.svg" alt="Orvado" height="22" />
 </p>
 
-Maintained by the **[Orvado](https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot)** team. Orvado is the default zero-config provider via `OrvadoProvider`, while other providers can be plugged in through the `MediaProvider` Protocol (community PRs welcome). Outgoing HTTP requests send an honest `User-Agent: telegram-ai-media-bot/1.0.0` header with zero hidden telemetry.
+Maintained by the **[Orvado](https://orvado.dev/go/tg-media-bot)** team. Orvado is the default zero-config provider via `OrvadoProvider`, while other providers can be plugged in through the `MediaProvider` Protocol (community PRs welcome). Outgoing HTTP requests send an honest `User-Agent: telegram-ai-media-bot/1.0.0` header with zero hidden telemetry.
 
 ## License
 

@@ -18,13 +18,13 @@
   </p>
 
   <p>
-    <a href="https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot">
+    <a href="https://orvado.dev/go/tg-media-bot">
       <img src="./assets/btn-get-key.svg" alt="Получить API-ключ Orvado" height="40" />
     </a>
     <a href="#быстрый-старт-за-3-команды">
       <img src="./assets/btn-quickstart.svg" alt="Быстрый старт" height="40" />
     </a>
-    <a href="https://orvado.dev/v1/pricing">
+    <a href="https://orvado.dev/go/tg-media-bot-pricing">
       <img src="./assets/btn-pricing.svg" alt="Актуальный прайс" height="40" />
     </a>
   </p>
@@ -94,7 +94,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Получить API-ключ Orvado: **[orvado.dev/dashboard](https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot)**.
+Получить API-ключ Orvado: **[orvado.dev/go/tg-media-bot](https://orvado.dev/go/tg-media-bot)**.
 
 ### Вариант B: Локально на Python 3.12+ через `uv`
 
@@ -153,7 +153,7 @@ uv run pytest -v
   <img src="./assets/orvado-logo.svg" alt="Orvado" height="22" />
 </p>
 
-Проект поддерживается командой **[Orvado](https://orvado.dev/dashboard?utm_source=github&utm_medium=oss&utm_campaign=telegram-ai-media-bot)**. Orvado подключён как zero-config провайдер по умолчанию (`OrvadoProvider`), а другие провайдеры легко подключаются через интерфейс `MediaProvider` (PR от сообщества приветствуются). Бот отправляет честный заголовок `User-Agent: telegram-ai-media-bot/1.0.0` без скрытой телеметрии.
+Проект поддерживается командой **[Orvado](https://orvado.dev/go/tg-media-bot)**. Orvado подключён как zero-config провайдер по умолчанию (`OrvadoProvider`), а другие провайдеры легко подключаются через интерфейс `MediaProvider` (PR от сообщества приветствуются). Бот отправляет честный заголовок `User-Agent: telegram-ai-media-bot/1.0.0` без скрытой телеметрии.
 
 ## Лицензия
 
